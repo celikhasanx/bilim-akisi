@@ -144,6 +144,59 @@ body.kilitli{overflow:hidden}
 .parola .hata{color:var(--vurgu);font-size:13px;margin-top:8px}
 .tamrozet{background:var(--yuzey2);color:var(--metin);border-radius:999px;padding:2px 8px;font-size:11.5px}
 @media (max-width:760px){.makale h1{font-size:26px}.makale .metin p{font-size:18px}}
+
+/* terimler */
+button.terim{font:inherit;color:inherit;background:color-mix(in srgb,var(--altin) 16%,transparent);border-bottom:2px solid color-mix(in srgb,var(--altin) 70%,transparent);
+  border-radius:4px 4px 0 0;padding:0 2px;cursor:pointer}
+button.terim.listede{background:color-mix(in srgb,var(--altin) 34%,transparent)}
+.terimler-bolum{margin:34px 0 0;border-top:1px solid var(--cizgi);padding-top:20px}
+.terimler-bolum h3{font:600 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--soluk);margin:0 0 12px}
+.trow{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--cizgi)}
+.trow .tm{flex:1;min-width:0}
+.trow .te{font:700 18px/1.25 var(--serif)}
+.trow .tt{color:var(--vurgu);font-weight:600;font-size:15px;margin-left:6px}
+.trow .td{color:var(--soluk);font-size:14px;margin-top:3px;line-height:1.45}
+.trow .tde{font-style:italic;font-size:13px;color:var(--soluk);opacity:.85}
+.trow .tk{font-size:12.5px;color:var(--soluk);margin-top:5px;display:block}
+.trow .tk:hover{color:var(--metin)}
+.trow .ogrendi .te{text-decoration:line-through;opacity:.5}
+.tbtn{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--soluk);background:var(--yuzey2)}
+.tbtn svg{width:17px;height:17px}
+.tbtn[aria-pressed=true]{color:var(--bg);background:var(--altin)}
+.tbtn.ok[aria-pressed=true]{background:#2E7D4F}
+.pop{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,140%);width:min(520px,calc(100% - 24px));z-index:70;
+  background:var(--yuzey);border:1px solid var(--cizgi);border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.28);padding:16px 18px;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.pop.acik{transform:translate(-50%,0)}
+.pop .ust{display:flex;align-items:center;gap:8px}
+.pop .te{font:700 22px/1.2 var(--serif);flex:1}
+.pop .tt{color:var(--vurgu);font-weight:700;font-size:17px;margin:4px 0 6px}
+.pop .td{font-size:15px;line-height:1.5}
+.pop .tde{font-style:italic;color:var(--soluk);font-size:13.5px;margin-top:4px}
+.pop .orn{margin-top:10px;font:400 14.5px/1.5 var(--serif);color:var(--soluk);border-left:2px solid var(--cizgi);padding-left:10px}
+.sozluk-ust{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.sozluk-ust h1{font:700 26px/1.2 var(--serif);margin:0 auto 0 0}
+.segment{display:inline-flex;background:var(--yuzey2);border-radius:12px;padding:3px}
+.segment button{padding:7px 12px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--soluk)}
+.segment button[aria-pressed=true]{background:var(--yuzey);color:var(--metin);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.calisbtn{padding:9px 16px;border-radius:12px;background:var(--metin);color:var(--bg);font-weight:700;font-size:14px}
+.sozluk-alt{color:var(--soluk);font-size:13.5px;margin:4px 0 14px}
+.sozluk{background:var(--yuzey);border-radius:var(--r);box-shadow:var(--golge);padding:2px 18px}
+.sozluk .trow:last-child{border-bottom:0}
+.kartcalis{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;
+  padding-top:calc(24px + env(safe-area-inset-top))}
+.kartcalis.acik{display:flex}
+.kartcalis .kapat{position:absolute;top:calc(12px + env(safe-area-inset-top));left:16px}
+.kartcalis .sayac{position:absolute;top:calc(22px + env(safe-area-inset-top));right:20px;color:var(--soluk);font-size:14px;font-weight:600}
+.fkart{width:min(460px,100%);min-height:320px;background:var(--yuzey);border-radius:24px;box-shadow:var(--golge);padding:28px 24px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;gap:10px}
+.fkart .te{font:700 32px/1.15 var(--serif)}
+.fkart .orn{font:400 15.5px/1.55 var(--serif);color:var(--soluk)}
+.fkart .tt{font-size:22px;font-weight:700;color:var(--vurgu)}
+.fkart .td{font-size:15px}
+.fbtnler{display:flex;gap:10px;margin-top:20px;width:min(460px,100%)}
+.fbtnler button{flex:1;padding:15px;border-radius:14px;font-weight:700;font-size:15px;background:var(--yuzey2)}
+.fbtnler .iyi{background:#2E7D4F;color:#fff}
+.fbtnler .goster{background:var(--metin);color:var(--bg)}
 </style>
 </head>
 <body>
@@ -180,6 +233,12 @@ body.kilitli{overflow:hidden}
   </div>
   <article class="makale" id="makale"></article>
 </div>
+<div class="pop" id="pop" role="dialog" aria-label="Terim"></div>
+<div class="kartcalis" id="kartcalis" role="dialog" aria-label="Kart çalış">
+  <button class="ikonbtn kapat" id="kartKapat" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="sayac" id="kartSayac"></div>
+  <div id="kartAlan"></div>
+</div>
 
 <script>
 const DERGI = {
@@ -187,7 +246,7 @@ const DERGI = {
   "Science (Dergi)": "#3A6FC4", "Cell": "#1B7F5B", "PNAS": "#6A3D9A", "The Lancet": "#C0571B"
 };
 const KISA = {"Science (Haber)": "Science Haber", "Science (Dergi)": "Science"};
-const SEKMELER = [["onemli","Önemli"],["ozet","Günün özeti"],["tumu","Tümü"],["kayit","Kaydedilenler"]];
+const SEKMELER = [["onemli","Önemli"],["ozet","Günün özeti"],["tumu","Tümü"],["sozluk","Sözlük"],["kayit","Kaydedilenler"]];
 const ONEMLI = v => (v.puan || 0) >= 8;
 const toplam = v => (v.puan || 0) * 10 + (v.manset || 0);
 
@@ -199,6 +258,9 @@ let veri = [], ozet = {idler: []};
 let durum = {sekme: depo.al("sekme", "onemli"), dergi: null, ara: ""};
 let kayitli = new Set(depo.al("kayitli", []));
 let okunan = new Set(depo.al("okunan", []));
+let terimListe = new Set(depo.al("terimListe", []));
+let ogrenilen = new Set(depo.al("ogrenilen", []));
+let sozlukFiltre = "tumu";
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -270,13 +332,14 @@ function kart(v, manset = false) {
 }
 
 function ciz() {
-  const sayilar = {onemli: veri.filter(ONEMLI).length, ozet: (ozet.idler || []).length, tumu: veri.length, kayit: veri.filter(v => kayitli.has(v.id)).length};
+  const sayilar = {onemli: veri.filter(ONEMLI).length, ozet: (ozet.idler || []).length, tumu: veri.length, sozluk: tumTerimler().length, kayit: veri.filter(v => kayitli.has(v.id)).length};
   $("#sekmeler").innerHTML = SEKMELER.map(([k, ad]) =>
     `<button class="sekme" data-sekme="${k}" aria-pressed="${durum.sekme === k}">${ad}<span class="say">${sayilar[k]}</span></button>`).join("");
   const varolan = [...new Set(veri.map(v => v.kaynak))].sort();
   $("#dergiler").innerHTML = varolan.map(d =>
     `<button class="dergi" data-dergi="${esc(d)}" aria-pressed="${durum.dergi === d}" style="color:${DERGI[d] || "inherit"}"><i style="background:${DERGI[d] || "#888"}"></i><span style="color:var(--metin)">${esc(KISA[d] || d)}</span></button>`).join("");
 
+  if (durum.sekme === "sozluk") { sozlukCiz(); return altBilgi(); }
   const l = filtrele(liste());
   let html;
   if (!l.length) {
@@ -300,6 +363,9 @@ function ciz() {
   $("#icerik").innerHTML = html;
   $("#icerik").querySelectorAll("img[data-yedek]").forEach(i =>
     i.addEventListener("error", () => { i.src = i.dataset.yedek; i.removeAttribute("data-yedek"); }, {once: true}));
+  altBilgi();
+}
+function altBilgi() {
   const son = veri.reduce((m, v) => v.zaman > m ? v.zaman : m, "");
   $("#altbilgi").textContent = son ? `${veri.length} yazı · son güncelleme ${goreli(son)} · Nature, Science, Cell, PNAS, The Lancet, Scientific American` : "";
 }
@@ -324,7 +390,7 @@ document.addEventListener("click", e => {
   }
 });
 $("#araBtn").onclick = () => { $("#ara").classList.toggle("acik"); if ($("#ara").classList.contains("acik")) $("#araKutu").focus(); };
-$("#araKutu").oninput = e => { durum.ara = e.target.value.trim(); if (durum.ara) durum.sekme = "tumu"; ciz(); };
+$("#araKutu").oninput = e => { durum.ara = e.target.value.trim(); if (durum.ara && durum.sekme !== "sozluk") durum.sekme = "tumu"; ciz(); };
 $("#yenileBtn").onclick = () => { $("#yenileBtn").animate([{transform: "rotate(0)"}, {transform: "rotate(360deg)"}], {duration: 600}); yukle(); };
 addEventListener("scroll", () => $("#ust").classList.toggle("kaydi", scrollY > 4), {passive: true});
 document.addEventListener("visibilitychange", () => { if (!document.hidden) yukle(); });
@@ -368,7 +434,7 @@ function okuyucuAc(id) {
   if (v.tam) metniYukle();
 }
 function okuyucuKapat() {
-  dinlemeyiDurdur();
+  dinlemeyiDurdur(); popKapat();
   $("#okuyucu").classList.remove("acik"); document.body.classList.remove("kilitli");
   acikYazi = null; ciz();
 }
@@ -376,7 +442,7 @@ function makaleCiz() {
   const v = acikYazi, renk = DERGI[v.kaynak] || "#555";
   let govde;
   if (acikMetin) {
-    govde = `<div class="metin">${acikMetin[metinDili].map(p => `<p>${esc(p)}</p>`).join("")}</div>`;
+    govde = `<div class="metin">${acikMetin[metinDili].map(p => `<p>${vurgula(p, v)}</p>`).join("")}</div>`;
   } else if (v.tam && !depo.al("anahtar", null)) {
     govde = `<div class="parola"><b>Tam metni açmak için okuma parolası</b><p>Bu cihazda bir kez girmeniz yeterli.</p>
       <form id="parolaForm"><input id="parolaKutu" type="password" autocomplete="current-password" placeholder="Parola"><button>Aç</button></form><div class="hata" id="parolaHata"></div></div>`;
@@ -390,8 +456,9 @@ function makaleCiz() {
     <div class="ust-bilgi"><i class="nokta" style="background:${renk}"></i><span style="color:${renk}">${esc(KISA[v.kaynak] || v.kaynak)}</span><span>·</span><span>${goreli(v.zaman)}</span>${v.tam ? `<span>·</span><span>${v.tam} dk okuma</span>` : ""}${ONEMLI(v) ? `<span>·</span><span style="color:var(--altin)">★ ${v.puan}/10</span>` : ""}</div>
     <h1>${esc(metinDili === "en" ? v.orijinal : v.baslik)}</h1>
     ${metinDili === "tr" ? `<p class="orjb">${esc(v.orijinal)}</p>` : ""}
-    ${(metinDili === "tr" ? v.ozet : v.aciklama) ? `<div class="ozetkutu">${esc(metinDili === "tr" ? v.ozet : v.aciklama)}</div>` : ""}
+    ${(metinDili === "tr" ? v.ozet : v.aciklama) ? `<div class="ozetkutu">${vurgula(metinDili === "tr" ? v.ozet : v.aciklama, v)}</div>` : ""}
     ${govde}
+    ${(v.terimler || []).length ? `<section class="terimler-bolum"><h3>Bu yazıdaki terimler</h3>${v.terimler.map((t, i) => terimSatir(t, v, i, false)).join("")}</section>` : ""}
     <a class="kaynakbtn" href="${esc(v.link)}" target="_blank" rel="noopener">Orijinal kaynağa git <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>`;
   const f = $("#parolaForm");
   if (f) f.onsubmit = async e => {
@@ -460,6 +527,135 @@ document.addEventListener("click", e => {
 }, true);
 addEventListener("popstate", hashIsle);
 addEventListener("keydown", e => { if (e.key === "Escape" && acikYazi) $("#kapatBtn").click(); });
+
+// ---------- terim sözlüğü ----------
+const anah = t => t.en.toLowerCase();
+const HARF = "A-Za-zÇĞİÖŞÜçğıöşüÂâÎîÛû0-9";
+function vurgula(metin, v) {
+  const ts = (v.terimler || []).map((t, i) => ({i, k: metinDili === "en" ? t.en : t.tr})).filter(x => x.k && x.k.length > 2)
+    .sort((a, b) => b.k.length - a.k.length);
+  if (!ts.length || !metin) return esc(metin);
+  const isaret = [];
+  for (const t of ts) {
+    const kok = metinDili === "tr" ? t.k.replace(/[ıiuüae]$/i, "") : t.k;  // Türkçe ekleri yakalamak için
+    const ifade = new RegExp(`(?<![${HARF}])${kok.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[${metinDili === "tr" ? HARF : ""}${metinDili === "en" ? "s" : ""}]*`, "giu");
+    let m;
+    while ((m = ifade.exec(metin))) {
+      const a = m.index, b = a + m[0].length;
+      if (!isaret.some(x => a < x.b && b > x.a)) isaret.push({a, b, i: t.i});
+    }
+  }
+  isaret.sort((x, y) => x.a - y.a);
+  let html = "", p = 0;
+  for (const x of isaret) {
+    html += esc(metin.slice(p, x.a)) + `<button class="terim${terimListe.has(anah(v.terimler[x.i])) ? " listede" : ""}" data-terim="${x.i}">${esc(metin.slice(x.a, x.b))}</button>`;
+    p = x.b;
+  }
+  return html + esc(metin.slice(p));
+}
+const SVG_EKLE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>`;
+const SVG_OK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>`;
+const SVG_SES = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>`;
+function terimSatir(t, v, i, kaynakGoster) {
+  const k = anah(t);
+  return `<div class="trow${ogrenilen.has(k) ? " ogrendi" : ""}" data-tk="${esc(k)}">
+    <div class="tm"><span class="te">${esc(t.en)}</span><span class="tt">${esc(t.tr || "")}</span>
+      <div class="td">${esc(t.tanim_tr || "")}</div>${t.tanim ? `<div class="tde">${esc(t.tanim)}</div>` : ""}
+      ${kaynakGoster ? `<a class="tk" href="#yazi=${v.id}" data-ac>${esc(KISA[v.kaynak] || v.kaynak)} · ${esc(v.baslik)}</a>` : ""}</div>
+    <button class="tbtn" data-seslendir="${esc(t.en)}" aria-label="Telaffuz">${SVG_SES}</button>
+    <button class="tbtn" data-liste="${esc(k)}" aria-pressed="${terimListe.has(k)}" aria-label="Listeme ekle">${SVG_EKLE}</button>
+    <button class="tbtn ok" data-ogren="${esc(k)}" aria-pressed="${ogrenilen.has(k)}" aria-label="Öğrendim">${SVG_OK}</button>
+  </div>`;
+}
+function tumTerimler() {
+  const m = new Map();
+  for (const v of veri) for (const t of (v.terimler || [])) { const k = anah(t); if (!m.has(k)) m.set(k, {t, v}); }
+  return [...m.values()];
+}
+function sozlukCiz() {
+  let l = tumTerimler();
+  if (durum.dergi) l = l.filter(x => x.v.kaynak === durum.dergi);
+  if (durum.ara) { const q = durum.ara.toLocaleLowerCase("tr"); l = l.filter(x => [x.t.en, x.t.tr, x.t.tanim_tr, x.t.tanim].join(" ").toLocaleLowerCase("tr").includes(q)); }
+  const say = {tumu: l.length, liste: l.filter(x => terimListe.has(anah(x.t))).length, ogrenilen: l.filter(x => ogrenilen.has(anah(x.t))).length};
+  if (sozlukFiltre === "liste") l = l.filter(x => terimListe.has(anah(x.t)));
+  if (sozlukFiltre === "ogrenilen") l = l.filter(x => ogrenilen.has(anah(x.t)));
+  if (sozlukFiltre === "tumu") l = l.filter(x => !ogrenilen.has(anah(x.t))).concat(l.filter(x => ogrenilen.has(anah(x.t))));
+  $("#icerik").innerHTML = `
+    <div class="sozluk-ust"><h1>Sözlük</h1><button class="calisbtn" data-calis>Kart çalış</button></div>
+    <div class="sozluk-alt">Okuduğun yazılardaki bilim terimleri. Yer imiyle listene ekle, ✓ ile öğrendiklerini işaretle.</div>
+    <div class="segment" style="margin-bottom:14px">${[["tumu","Tümü"],["liste","Listem"],["ogrenilen","Öğrendiklerim"]].map(([k, a]) =>
+      `<button data-sfiltre="${k}" aria-pressed="${sozlukFiltre === k}">${a} <span style="opacity:.6">${say[k]}</span></button>`).join("")}</div>
+    ${l.length ? `<div class="sozluk">${l.map(x => terimSatir(x.t, x.v, 0, true)).join("")}</div>`
+      : `<div class="bos"><b>${sozlukFiltre === "liste" ? "Listen boş" : sozlukFiltre === "ogrenilen" ? "Henüz öğrendiğin terim yok" : "Terim bulunamadı"}</b>${sozlukFiltre === "liste" ? "Bir terimin yanındaki yer imine dokunarak ekleyebilirsin." : ""}</div>`}`;
+}
+function seslendir(t) {
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t); u.lang = "en-US";
+  const ses = speechSynthesis.getVoices().find(x => x.lang.replace("_", "-") === "en-US"); if (ses) u.voice = ses;
+  u.rate = .9; speechSynthesis.speak(u);
+}
+function terimBul(k) { for (const v of veri) for (const t of (v.terimler || [])) if (anah(t) === k) return {t, v}; return null; }
+function popAc(t, v) {
+  const k = anah(t);
+  $("#pop").innerHTML = `<div class="ust"><div class="te">${esc(t.en)}</div>
+    <button class="tbtn" data-seslendir="${esc(t.en)}" aria-label="Telaffuz">${SVG_SES}</button>
+    <button class="tbtn" data-liste="${esc(k)}" aria-pressed="${terimListe.has(k)}" aria-label="Listeme ekle">${SVG_EKLE}</button></div>
+    <div class="tt">${esc(t.tr || "")}</div><div class="td">${esc(t.tanim_tr || "")}</div>${t.tanim ? `<div class="tde">${esc(t.tanim)}</div>` : ""}
+    ${t.ornek ? `<div class="orn">${esc(t.ornek)}</div>` : ""}`;
+  $("#pop").classList.add("acik");
+}
+function popKapat() { $("#pop").classList.remove("acik"); }
+function terimYenile() {
+  depo.yaz("terimListe", [...terimListe]); depo.yaz("ogrenilen", [...ogrenilen]);
+  document.querySelectorAll("[data-liste]").forEach(b => b.setAttribute("aria-pressed", terimListe.has(b.dataset.liste)));
+  document.querySelectorAll("[data-ogren]").forEach(b => { b.setAttribute("aria-pressed", ogrenilen.has(b.dataset.ogren)); b.closest(".trow")?.classList.toggle("ogrendi", ogrenilen.has(b.dataset.ogren)); });
+  if (acikYazi) document.querySelectorAll("#makale button.terim").forEach(b => b.classList.toggle("listede", terimListe.has(anah(acikYazi.terimler[b.dataset.terim]))));
+}
+document.addEventListener("click", e => {
+  const tb = e.target.closest("button.terim");
+  if (tb && acikYazi) { e.stopPropagation(); return popAc(acikYazi.terimler[tb.dataset.terim], acikYazi); }
+  const s = e.target.closest("[data-seslendir]"); if (s) { e.stopPropagation(); return seslendir(s.dataset.seslendir); }
+  const l = e.target.closest("[data-liste]");
+  if (l) { e.stopPropagation(); const k = l.dataset.liste; terimListe.has(k) ? terimListe.delete(k) : terimListe.add(k); terimYenile(); if (durum.sekme === "sozluk" && !acikYazi) sozlukCiz(); return; }
+  const o = e.target.closest("[data-ogren]");
+  if (o) { e.stopPropagation(); const k = o.dataset.ogren; ogrenilen.has(k) ? ogrenilen.delete(k) : ogrenilen.add(k); terimYenile(); return; }
+  const f = e.target.closest("[data-sfiltre]"); if (f) { sozlukFiltre = f.dataset.sfiltre; return sozlukCiz(); }
+  if (e.target.closest("[data-calis]")) return kartBaslat();
+  if (!e.target.closest("#pop")) popKapat();
+}, true);
+
+// kart çalışma: önce listen, yoksa öğrenilmemiş terimler; 15 kartlık tur
+let deste = [], sira = 0, gosterildi = false, bilinen = 0;
+function kartBaslat() {
+  const hepsi = tumTerimler().filter(x => !ogrenilen.has(anah(x.t)));
+  const liste = hepsi.filter(x => terimListe.has(anah(x.t)));
+  deste = (liste.length >= 3 ? liste : hepsi).sort(() => Math.random() - .5).slice(0, 15);
+  sira = 0; bilinen = 0; gosterildi = false;
+  $("#kartcalis").classList.add("acik"); document.body.classList.add("kilitli");
+  kartCiz();
+}
+function kartCiz() {
+  const alan = $("#kartAlan");
+  if (!deste.length) { alan.innerHTML = `<div class="fkart"><div class="te">Çalışılacak terim yok</div><div class="td">Hepsini öğrenmişsin 🎉</div></div>`; $("#kartSayac").textContent = ""; return; }
+  if (sira >= deste.length) {
+    alan.innerHTML = `<div class="fkart"><div class="te">Tur bitti</div><div class="tt">${bilinen} / ${deste.length}</div><div class="td">Bildiklerin "Öğrendiklerim"e taşındı.</div></div>
+      <div class="fbtnler"><button class="goster" id="kartTekrar">Yeni tur</button></div>`;
+    $("#kartSayac").textContent = ""; $("#kartTekrar").onclick = kartBaslat; return;
+  }
+  const {t} = deste[sira];
+  $("#kartSayac").textContent = `${sira + 1} / ${deste.length}`;
+  alan.innerHTML = `<div class="fkart"><div class="te">${esc(t.en)}</div>
+      <button class="tbtn" data-seslendir="${esc(t.en)}" aria-label="Telaffuz">${SVG_SES}</button>
+      ${t.ornek ? `<div class="orn">${esc(t.ornek)}</div>` : t.tanim ? `<div class="orn">${esc(t.tanim)}</div>` : ""}
+      ${gosterildi ? `<div class="tt">${esc(t.tr || "")}</div><div class="td">${esc(t.tanim_tr || "")}</div>` : ""}</div>
+    <div class="fbtnler">${gosterildi ? `<button id="kartBilmedim">Bilmiyordum</button><button class="iyi" id="kartBildim">Biliyordum</button>` : `<button class="goster" id="kartGoster">Anlamını göster</button>`}</div>`;
+  if (!gosterildi) { $("#kartGoster").onclick = () => { gosterildi = true; kartCiz(); }; seslendir(t.en); }
+  else {
+    $("#kartBildim").onclick = () => { ogrenilen.add(anah(t)); bilinen++; terimYenile(); sira++; gosterildi = false; kartCiz(); };
+    $("#kartBilmedim").onclick = () => { terimListe.add(anah(t)); terimYenile(); sira++; gosterildi = false; kartCiz(); };
+  }
+}
+$("#kartKapat").onclick = () => { $("#kartcalis").classList.remove("acik"); if (!acikYazi) document.body.classList.remove("kilitli"); speechSynthesis.cancel(); ciz(); };
 $("#tarih").textContent = new Date().toLocaleDateString("tr-TR", {day: "numeric", month: "long", weekday: "long"});
 yukle();
 </script>
