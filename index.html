@@ -1,2 +1,289 @@
-<!doctype html><meta charset="utf-8"><title>Bilim Akışı</title>
-<p>Bu sayfa bir RSS akışıdır: <a href="feed.xml">feed.xml</a></p>
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bilim</title>
+<meta name="description" content="Dünyanın önde gelen bilim dergilerinden Türkçe özetler">
+<meta name="theme-color" content="#F6F3EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bilim">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="icon" type="image/png" href="ikon-512.png">
+<style>
+:root{
+  --bg:#F6F3EE; --yuzey:#FFFFFF; --yuzey2:#EFEAE2; --metin:#1A1A1A; --soluk:#6B6760; --cizgi:#E3DDD3;
+  --vurgu:#B3261E; --altin:#B8860B; --golge:0 1px 2px rgba(0,0,0,.04),0 6px 24px rgba(0,0,0,.06);
+  --serif:"New York","Iowan Old Style",Georgia,serif; --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
+  --r:18px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#121212; --yuzey:#1C1C1E; --yuzey2:#26262A; --metin:#F2F2F0; --soluk:#9E9A93; --cizgi:#2E2E32;
+  --vurgu:#FF6B5E; --altin:#E6B84A; --golge:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.35);
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--metin);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.kap{max-width:1180px;margin:0 auto;padding:0 16px}
+
+header.ust{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);
+  border-bottom:1px solid transparent;transition:border-color .2s;padding-top:env(safe-area-inset-top)}
+header.ust.kaydi{border-bottom-color:var(--cizgi)}
+.satir1{display:flex;align-items:center;gap:12px;padding:14px 0 10px}
+.logo{font:700 30px/1 var(--serif);letter-spacing:-.02em}
+.logo span{color:var(--vurgu)}
+.tarih{color:var(--soluk);font-size:13px;margin-left:2px;margin-top:6px}
+.sag{margin-left:auto;display:flex;gap:6px}
+.ikonbtn{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--yuzey2)}
+.ikonbtn svg{width:19px;height:19px}
+.ara{display:none;padding:0 0 10px}
+.ara.acik{display:block}
+.ara input{width:100%;font:inherit;font-size:16px;padding:11px 14px;border-radius:12px;border:1px solid var(--cizgi);
+  background:var(--yuzey);color:var(--metin);outline:none}
+.ara input:focus{border-color:var(--soluk)}
+.sekmeler{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:10px}
+.sekmeler::-webkit-scrollbar{display:none}
+.sekme{flex:none;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--soluk);background:transparent;
+  border:1px solid var(--cizgi);white-space:nowrap}
+.sekme[aria-pressed=true]{background:var(--metin);color:var(--bg);border-color:var(--metin)}
+.sekme .say{opacity:.6;font-weight:500;margin-left:4px}
+.dergiler{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:12px}
+.dergiler::-webkit-scrollbar{display:none}
+.dergi{flex:none;display:flex;align-items:center;gap:7px;padding:6px 12px 6px 9px;border-radius:999px;font-size:13px;
+  font-weight:600;background:var(--yuzey);border:1px solid var(--cizgi);white-space:nowrap}
+.dergi i{width:9px;height:9px;border-radius:50%;display:block}
+.dergi[aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+
+main{padding:18px 0 80px}
+.bolumbaslik{font:600 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--soluk);margin:6px 0 14px}
+.izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.kart{background:var(--yuzey);border-radius:var(--r);overflow:hidden;box-shadow:var(--golge);display:flex;flex-direction:column;
+  transition:transform .2s ease,opacity .2s}
+@media (hover:hover){.kart:hover{transform:translateY(-3px)}}
+.kart.okundu,.manset.okundu{opacity:.55}
+.gorsel{position:relative;aspect-ratio:16/9;background:var(--yuzey2);overflow:hidden;display:block}
+.gorsel img{width:100%;height:100%;object-fit:cover;display:block}
+.rozet{position:absolute;top:12px;right:12px;display:flex;gap:6px}
+.etiket{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.yildiz{background:rgba(0,0,0,.55);color:#FFD66B}
+.govde{padding:16px 18px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ust-bilgi{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--soluk);font-weight:600}
+.ust-bilgi .nokta{width:8px;height:8px;border-radius:50%}
+.kart h2{font:600 20px/1.28 var(--serif);margin:0;letter-spacing:-.01em}
+p.oz{margin:0;color:var(--soluk);font-size:15px;line-height:1.55}
+p.orj{margin:0;font-size:12.5px;color:var(--soluk);font-style:italic;display:none}
+.orjinal-acik p.orj{display:block}
+.alt{display:flex;align-items:center;gap:4px;margin-top:auto;padding-top:6px}
+.alt .git{margin-left:auto;font-size:13px;font-weight:700;color:var(--vurgu);display:flex;align-items:center;gap:4px;padding:8px 2px}
+.kucukbtn{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--soluk)}
+.kucukbtn svg{width:18px;height:18px}
+.kucukbtn[aria-pressed=true]{color:var(--altin)}
+.kucukbtn[aria-pressed=true] svg{fill:currentColor}
+
+.manset{display:grid;grid-template-columns:1.35fr 1fr;background:var(--yuzey);border-radius:22px;overflow:hidden;box-shadow:var(--golge);margin-bottom:28px}
+.manset .gorsel{aspect-ratio:auto;min-height:340px}
+.manset .govde{padding:28px 30px;justify-content:center;gap:12px}
+.manset h2{font:700 32px/1.15 var(--serif);margin:0;letter-spacing:-.02em}
+.manset p.oz{font-size:16.5px}
+@media (max-width:760px){
+  .manset{grid-template-columns:1fr;border-radius:var(--r);margin-bottom:22px}
+  .manset .gorsel{min-height:0;aspect-ratio:16/9}
+  .manset .govde{padding:18px 18px 14px}
+  .manset h2{font-size:24px}
+  .izgara{grid-template-columns:1fr;gap:14px}
+  .logo{font-size:27px}
+}
+.ozet-ust{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 0 18px}
+.ozet-ust h1{font:700 26px/1.2 var(--serif);margin:0}
+.ozet-ust span{color:var(--soluk);font-size:14px}
+.sirali{counter-reset:s}
+.sirali .ust-bilgi::before{counter-increment:s;content:counter(s);font:700 12px/1 var(--sans);color:var(--bg);background:var(--metin);
+  border-radius:6px;padding:4px 7px;margin-right:2px}
+.bos{text-align:center;color:var(--soluk);padding:70px 20px}
+.bos b{display:block;font:600 20px/1.3 var(--serif);color:var(--metin);margin-bottom:6px}
+.iskelet{background:linear-gradient(90deg,var(--yuzey2),var(--yuzey),var(--yuzey2));background-size:200% 100%;animation:k 1.3s infinite;border-radius:var(--r);height:330px}
+@keyframes k{to{background-position:-200% 0}}
+footer{color:var(--soluk);font-size:12.5px;text-align:center;padding:10px 16px calc(30px + env(safe-area-inset-bottom))}
+</style>
+</head>
+<body>
+<header class="ust" id="ust">
+  <div class="kap">
+    <div class="satir1">
+      <div>
+        <div class="logo">Bilim<span>.</span></div>
+        <div class="tarih" id="tarih"></div>
+      </div>
+      <div class="sag">
+        <button class="ikonbtn" id="araBtn" aria-label="Ara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+        <button class="ikonbtn" id="yenileBtn" aria-label="Yenile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
+      </div>
+    </div>
+    <div class="ara" id="ara"><input id="araKutu" type="search" placeholder="Yazılarda ara (ör. kanser, kuantum, iklim)" autocomplete="off"></div>
+    <nav class="sekmeler" id="sekmeler"></nav>
+    <div class="dergiler" id="dergiler"></div>
+  </div>
+</header>
+
+<main class="kap" id="icerik" aria-live="polite">
+  <div class="izgara"><div class="iskelet"></div><div class="iskelet"></div><div class="iskelet"></div></div>
+</main>
+<footer id="altbilgi"></footer>
+
+<script>
+const DERGI = {
+  "Nature": "#B3261E", "Scientific American": "#0E5E6F", "Science (Haber)": "#1F4E9A",
+  "Science (Dergi)": "#3A6FC4", "Cell": "#1B7F5B", "PNAS": "#6A3D9A", "The Lancet": "#C0571B"
+};
+const KISA = {"Science (Haber)": "Science Haber", "Science (Dergi)": "Science"};
+const SEKMELER = [["onemli","Önemli"],["ozet","Günün özeti"],["tumu","Tümü"],["kayit","Kaydedilenler"]];
+const ONEMLI = v => (v.puan || 0) >= 8;
+const toplam = v => (v.puan || 0) * 10 + (v.manset || 0);
+
+const depo = {
+  al(k, v) { try { return JSON.parse(localStorage.getItem(k)) ?? v } catch { return v } },
+  yaz(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} }
+};
+let veri = [], ozet = {idler: []};
+let durum = {sekme: depo.al("sekme", "onemli"), dergi: null, ara: ""};
+let kayitli = new Set(depo.al("kayitli", []));
+let okunan = new Set(depo.al("okunan", []));
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function goreli(iso) {
+  const fark = (Date.now() - new Date(iso)) / 1000;
+  if (fark < 3600) return Math.max(1, Math.round(fark / 60)) + " dk önce";
+  if (fark < 86400) return Math.round(fark / 3600) + " sa önce";
+  const g = Math.round(fark / 86400);
+  return g === 1 ? "dün" : g + " gün önce";
+}
+
+async function yukle() {
+  const t = Date.now();
+  try {
+    const [a, b] = await Promise.all([
+      fetch("data/yazilar.json?t=" + t, {cache: "no-store"}).then(r => r.ok ? r.json() : []),
+      fetch("data/ozet.json?t=" + t, {cache: "no-store"}).then(r => r.ok ? r.json() : {idler: []}).catch(() => ({idler: []}))
+    ]);
+    veri = a; ozet = b;
+  } catch (e) {
+    $("#icerik").innerHTML = `<div class="bos"><b>Bağlantı kurulamadı</b>İnternet bağlantınızı kontrol edip yenileyin.</div>`;
+    return;
+  }
+  ciz();
+}
+
+function filtrele(l) {
+  if (durum.dergi) l = l.filter(v => v.kaynak === durum.dergi);
+  if (durum.ara) {
+    const q = durum.ara.toLocaleLowerCase("tr");
+    l = l.filter(v => (v.baslik + " " + v.ozet + " " + v.orijinal).toLocaleLowerCase("tr").includes(q));
+  }
+  return l;
+}
+
+function liste() {
+  switch (durum.sekme) {
+    case "onemli": return veri.filter(ONEMLI).sort((a, b) => toplam(b) - toplam(a) || b.zaman.localeCompare(a.zaman));
+    case "ozet": { const m = new Map(veri.map(v => [v.id, v])); return (ozet.idler || []).map(i => m.get(i)).filter(Boolean); }
+    case "kayit": return veri.filter(v => kayitli.has(v.id));
+    default: return veri;
+  }
+}
+
+function kart(v, manset = false) {
+  const renk = DERGI[v.kaynak] || "#555";
+  const img = v.gorsel || v.kapak;
+  return `
+  <article class="${manset ? "manset" : "kart"}${okunan.has(v.id) ? " okundu" : ""}" data-id="${v.id}">
+    <a class="gorsel" href="${esc(v.link)}" target="_blank" rel="noopener" data-oku>
+      <img src="${esc(img)}" alt="" ${manset ? "" : 'loading="lazy"'} decoding="async" ${v.gorsel ? `data-yedek="${esc(v.kapak)}"` : ""}>
+      ${ONEMLI(v) ? `<div class="rozet"><span class="etiket yildiz">★ ${v.puan}/10</span></div>` : ""}
+    </a>
+    <div class="govde">
+      <div class="ust-bilgi"><i class="nokta" style="background:${renk}"></i><span style="color:${renk}">${esc(KISA[v.kaynak] || v.kaynak)}</span><span>·</span><span>${goreli(v.zaman)}</span></div>
+      <a href="${esc(v.link)}" target="_blank" rel="noopener" data-oku><h2>${esc(v.baslik)}</h2></a>
+      ${v.ozet ? `<p class="oz">${esc(v.ozet)}</p>` : ""}
+      <p class="orj">${esc(v.orijinal)}</p>
+      <div class="alt">
+        <button class="kucukbtn" data-kaydet aria-pressed="${kayitli.has(v.id)}" aria-label="Kaydet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
+        <button class="kucukbtn" data-orj aria-label="Orijinal başlığı göster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c-1 4-4 7-7 8M13 21l4-9 4 9M14.5 18h5"/></svg></button>
+        <a class="git" href="${esc(v.link)}" target="_blank" rel="noopener" data-oku>Makaleye git <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+    </div>
+  </article>`;
+}
+
+function ciz() {
+  const sayilar = {onemli: veri.filter(ONEMLI).length, ozet: (ozet.idler || []).length, tumu: veri.length, kayit: veri.filter(v => kayitli.has(v.id)).length};
+  $("#sekmeler").innerHTML = SEKMELER.map(([k, ad]) =>
+    `<button class="sekme" data-sekme="${k}" aria-pressed="${durum.sekme === k}">${ad}<span class="say">${sayilar[k]}</span></button>`).join("");
+  const varolan = [...new Set(veri.map(v => v.kaynak))].sort();
+  $("#dergiler").innerHTML = varolan.map(d =>
+    `<button class="dergi" data-dergi="${esc(d)}" aria-pressed="${durum.dergi === d}" style="color:${DERGI[d] || "inherit"}"><i style="background:${DERGI[d] || "#888"}"></i><span style="color:var(--metin)">${esc(KISA[d] || d)}</span></button>`).join("");
+
+  const l = filtrele(liste());
+  let html;
+  if (!l.length) {
+    const m = {
+      onemli: ["Şimdilik çok önemli bir yazı yok", "Yapay zekâ 8/10 ve üstü puan verdiğinde burada görünecek."],
+      ozet: ["Günün özeti henüz hazır değil", "Her sabah 08:00'de en önemli 10 yazı burada olur."],
+      kayit: ["Henüz kaydettiğiniz yazı yok", "Kartlardaki yer imi simgesine dokunarak kaydedebilirsiniz."],
+      tumu: ["Yazı bulunamadı", "Aramayı ya da dergi seçimini değiştirmeyi deneyin."]
+    }[durum.sekme];
+    html = `<div class="bos"><b>${m[0]}</b>${m[1]}</div>`;
+  } else if (durum.sekme === "ozet") {
+    const t = ozet.tarih ? new Date(ozet.tarih + "T08:00").toLocaleDateString("tr-TR", {day: "numeric", month: "long", weekday: "long"}) : "";
+    html = `<div class="ozet-ust"><h1>Günün özeti</h1><span>${t}</span></div><div class="izgara sirali">${l.map(v => kart(v)).join("")}</div>`;
+  } else {
+    const mansetVar = durum.sekme !== "kayit" && !durum.ara && !durum.dergi;
+    const [ilk, ...kalan] = l;
+    html = mansetVar
+      ? kart(ilk, true) + (kalan.length ? `<div class="bolumbaslik">${durum.sekme === "onemli" ? "Diğer önemli yazılar" : "Son yazılar"}</div><div class="izgara">${kalan.map(v => kart(v)).join("")}</div>` : "")
+      : `<div class="izgara">${l.map(v => kart(v)).join("")}</div>`;
+  }
+  $("#icerik").innerHTML = html;
+  $("#icerik").querySelectorAll("img[data-yedek]").forEach(i =>
+    i.addEventListener("error", () => { i.src = i.dataset.yedek; i.removeAttribute("data-yedek"); }, {once: true}));
+  const son = veri.reduce((m, v) => v.zaman > m ? v.zaman : m, "");
+  $("#altbilgi").textContent = son ? `${veri.length} yazı · son güncelleme ${goreli(son)} · Nature, Science, Cell, PNAS, The Lancet, Scientific American` : "";
+}
+
+document.addEventListener("click", e => {
+  const s = e.target.closest("[data-sekme]");
+  if (s) { durum.sekme = s.dataset.sekme; depo.yaz("sekme", durum.sekme); ciz(); scrollTo({top: 0, behavior: "smooth"}); return; }
+  const d = e.target.closest("[data-dergi]");
+  if (d) { durum.dergi = durum.dergi === d.dataset.dergi ? null : d.dataset.dergi; ciz(); return; }
+  const kartEl = e.target.closest("[data-id]");
+  if (!kartEl) return;
+  const id = kartEl.dataset.id;
+  if (e.target.closest("[data-kaydet]")) {
+    kayitli.has(id) ? kayitli.delete(id) : kayitli.add(id);
+    depo.yaz("kayitli", [...kayitli]); ciz(); return;
+  }
+  if (e.target.closest("[data-orj]")) { kartEl.classList.toggle("orjinal-acik"); return; }
+  if (e.target.closest("[data-oku]")) {
+    okunan.add(id); depo.yaz("okunan", [...okunan].slice(-1500));
+    setTimeout(() => kartEl.classList.add("okundu"), 400);
+  }
+});
+$("#araBtn").onclick = () => { $("#ara").classList.toggle("acik"); if ($("#ara").classList.contains("acik")) $("#araKutu").focus(); };
+$("#araKutu").oninput = e => { durum.ara = e.target.value.trim(); if (durum.ara) durum.sekme = "tumu"; ciz(); };
+$("#yenileBtn").onclick = () => { $("#yenileBtn").animate([{transform: "rotate(0)"}, {transform: "rotate(360deg)"}], {duration: 600}); yukle(); };
+addEventListener("scroll", () => $("#ust").classList.toggle("kaydi", scrollY > 4), {passive: true});
+document.addEventListener("visibilitychange", () => { if (!document.hidden) yukle(); });
+$("#tarih").textContent = new Date().toLocaleDateString("tr-TR", {day: "numeric", month: "long", weekday: "long"});
+yukle();
+</script>
+</body>
+</html>
