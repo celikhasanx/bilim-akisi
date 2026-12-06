@@ -176,6 +176,7 @@ async function yukle() {
       fetch("data/ozet.json?t=" + t, {cache: "no-store"}).then(r => r.ok ? r.json() : {idler: []}).catch(() => ({idler: []}))
     ]);
     veri = a; ozet = b;
+    if (durum.sekme === "onemli" && !veri.some(ONEMLI)) durum.sekme = "tumu";
   } catch (e) {
     $("#icerik").innerHTML = `<div class="bos"><b>Bağlantı kurulamadı</b>İnternet bağlantınızı kontrol edip yenileyin.</div>`;
     return;
