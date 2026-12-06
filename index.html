@@ -112,6 +112,38 @@ p.orj{margin:0;font-size:12.5px;color:var(--soluk);font-style:italic;display:non
 .iskelet{background:linear-gradient(90deg,var(--yuzey2),var(--yuzey),var(--yuzey2));background-size:200% 100%;animation:k 1.3s infinite;border-radius:var(--r);height:330px}
 @keyframes k{to{background-position:-200% 0}}
 footer{color:var(--soluk);font-size:12.5px;text-align:center;padding:10px 16px calc(30px + env(safe-area-inset-bottom))}
+
+/* okuma ekranı */
+.okuyucu{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;
+  transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.okuyucu.acik{transform:none;visibility:visible}
+body.kilitli{overflow:hidden}
+.ok-ust{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--cizgi)}
+.ok-ust .bosluk{flex:1}
+.ok-ust .ikonbtn[aria-pressed=true]{background:var(--metin);color:var(--bg)}
+.dilbtn{height:38px;padding:0 12px;border-radius:12px;background:var(--yuzey2);font-size:13px;font-weight:700}
+.ilerleme{position:absolute;left:0;bottom:-1px;height:2px;background:var(--vurgu);width:0}
+.makale{max-width:700px;margin:0 auto;padding:0 20px calc(60px + env(safe-area-inset-bottom))}
+.makale .kapakg{margin:18px 0 0;border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;background:var(--yuzey2)}
+.makale .kapakg img{width:100%;height:100%;object-fit:cover;display:block}
+.makale .ust-bilgi{margin:22px 0 10px;flex-wrap:wrap}
+.makale h1{font:700 32px/1.18 var(--serif);letter-spacing:-.02em;margin:0 0 10px}
+.makale .orjb{font-style:italic;color:var(--soluk);font-size:14px;margin:0 0 18px}
+.makale .ozetkutu{font:500 18px/1.6 var(--serif);border-left:3px solid var(--vurgu);padding:2px 0 2px 16px;margin:0 0 26px}
+.makale .metin p{font:400 19px/1.72 var(--serif);margin:0 0 1.1em}
+.makale .not{background:var(--yuzey2);border-radius:14px;padding:14px 16px;color:var(--soluk);font-size:14.5px;margin:0 0 24px}
+.makale .kaynakbtn{display:flex;align-items:center;justify-content:center;gap:8px;margin:30px 0 0;padding:15px;border-radius:14px;
+  background:var(--metin);color:var(--bg);font-weight:700;font-size:15px}
+.parola{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:16px;padding:18px;margin:0 0 24px}
+.parola b{display:block;font:600 17px/1.3 var(--serif);margin-bottom:4px}
+.parola p{margin:0 0 12px;color:var(--soluk);font-size:14px}
+.parola form{display:flex;gap:8px}
+.parola input{flex:1;min-width:0;font:inherit;font-size:16px;padding:11px 14px;border-radius:12px;border:1px solid var(--cizgi);background:var(--bg);color:var(--metin)}
+.parola button{padding:0 18px;border-radius:12px;background:var(--vurgu);color:#fff;font-weight:700}
+.parola .hata{color:var(--vurgu);font-size:13px;margin-top:8px}
+.tamrozet{background:var(--yuzey2);color:var(--metin);border-radius:999px;padding:2px 8px;font-size:11.5px}
+@media (max-width:760px){.makale h1{font-size:26px}.makale .metin p{font-size:18px}}
 </style>
 </head>
 <body>
@@ -137,6 +169,17 @@ footer{color:var(--soluk);font-size:12.5px;text-align:center;padding:10px 16px c
   <div class="izgara"><div class="iskelet"></div><div class="iskelet"></div><div class="iskelet"></div></div>
 </main>
 <footer id="altbilgi"></footer>
+<div class="okuyucu" id="okuyucu" role="dialog" aria-modal="true" aria-label="Yazı">
+  <div class="ok-ust">
+    <button class="ikonbtn" id="kapatBtn" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+    <div class="bosluk"></div>
+    <button class="dilbtn" id="dilBtn" hidden>EN</button>
+    <button class="ikonbtn" id="dinleBtn" aria-label="Sesli dinle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+    <button class="ikonbtn" id="okKaydetBtn" aria-label="Kaydet" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
+    <div class="ilerleme" id="ilerleme"></div>
+  </div>
+  <article class="makale" id="makale"></article>
+</div>
 
 <script>
 const DERGI = {
@@ -181,7 +224,8 @@ async function yukle() {
     $("#icerik").innerHTML = `<div class="bos"><b>Bağlantı kurulamadı</b>İnternet bağlantınızı kontrol edip yenileyin.</div>`;
     return;
   }
-  ciz();
+  if (!acikYazi) ciz();
+  hashIsle();
 }
 
 function filtrele(l) {
@@ -207,19 +251,19 @@ function kart(v, manset = false) {
   const img = v.gorsel || v.kapak;
   return `
   <article class="${manset ? "manset" : "kart"}${okunan.has(v.id) ? " okundu" : ""}" data-id="${v.id}">
-    <a class="gorsel" href="${esc(v.link)}" target="_blank" rel="noopener" data-oku>
+    <a class="gorsel" href="#yazi=${v.id}" data-ac>
       <img src="${esc(img)}" alt="" ${manset ? "" : 'loading="lazy"'} decoding="async" ${v.gorsel ? `data-yedek="${esc(v.kapak)}"` : ""}>
       ${ONEMLI(v) ? `<div class="rozet"><span class="etiket yildiz">★ ${v.puan}/10</span></div>` : ""}
     </a>
     <div class="govde">
-      <div class="ust-bilgi"><i class="nokta" style="background:${renk}"></i><span style="color:${renk}">${esc(KISA[v.kaynak] || v.kaynak)}</span><span>·</span><span>${goreli(v.zaman)}</span></div>
-      <a href="${esc(v.link)}" target="_blank" rel="noopener" data-oku><h2>${esc(v.baslik)}</h2></a>
+      <div class="ust-bilgi"><i class="nokta" style="background:${renk}"></i><span style="color:${renk}">${esc(KISA[v.kaynak] || v.kaynak)}</span><span>·</span><span>${goreli(v.zaman)}</span>${v.tam ? `<span class="tamrozet">Tam metin · ${v.tam} dk</span>` : ""}</div>
+      <a href="#yazi=${v.id}" data-ac><h2>${esc(v.baslik)}</h2></a>
       ${v.ozet ? `<p class="oz">${esc(v.ozet)}</p>` : ""}
       <p class="orj">${esc(v.orijinal)}</p>
       <div class="alt">
         <button class="kucukbtn" data-kaydet aria-pressed="${kayitli.has(v.id)}" aria-label="Kaydet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
         <button class="kucukbtn" data-orj aria-label="Orijinal başlığı göster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c-1 4-4 7-7 8M13 21l4-9 4 9M14.5 18h5"/></svg></button>
-        <a class="git" href="${esc(v.link)}" target="_blank" rel="noopener" data-oku>Makaleye git <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="git" href="${esc(v.link)}" target="_blank" rel="noopener" data-oku>Orijinal <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </div>
     </div>
   </article>`;
@@ -273,6 +317,7 @@ document.addEventListener("click", e => {
     depo.yaz("kayitli", [...kayitli]); ciz(); return;
   }
   if (e.target.closest("[data-orj]")) { kartEl.classList.toggle("orjinal-acik"); return; }
+  if (e.target.closest("[data-ac]")) { okunanYap(id); return; }
   if (e.target.closest("[data-oku]")) {
     okunan.add(id); depo.yaz("okunan", [...okunan].slice(-1500));
     setTimeout(() => kartEl.classList.add("okundu"), 400);
@@ -283,6 +328,138 @@ $("#araKutu").oninput = e => { durum.ara = e.target.value.trim(); if (durum.ara)
 $("#yenileBtn").onclick = () => { $("#yenileBtn").animate([{transform: "rotate(0)"}, {transform: "rotate(360deg)"}], {duration: 600}); yukle(); };
 addEventListener("scroll", () => $("#ust").classList.toggle("kaydi", scrollY > 4), {passive: true});
 document.addEventListener("visibilitychange", () => { if (!document.hidden) yukle(); });
+
+// ---------- okuma ekranı ----------
+let acikYazi = null, metinDili = "tr", acikMetin = null;
+const konumlar = depo.al("konum", {});
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const hex = h => new Uint8Array(h.match(/../g).map(x => parseInt(x, 16)));
+
+function okunanYap(id) { okunan.add(id); depo.yaz("okunan", [...okunan].slice(-1500)); }
+
+async function anahtarAl() {
+  const h = depo.al("anahtar", null);
+  return h ? crypto.subtle.importKey("raw", hex(h), "AES-GCM", false, ["decrypt"]) : null;
+}
+async function coz(k, s) {
+  const b = b64(s);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({name: "AES-GCM", iv: b.slice(0, 12)}, k, b.slice(12)));
+}
+async function parolaDene(parola) {
+  const bilgi = await fetch("data/anahtar.json", {cache: "no-store"}).then(r => r.json());
+  const temel = await crypto.subtle.importKey("raw", new TextEncoder().encode(parola), "PBKDF2", false, ["deriveBits"]);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits({name: "PBKDF2", hash: "SHA-256", salt: b64(bilgi.tuz), iterations: bilgi.tur}, temel, 256));
+  const k = await crypto.subtle.importKey("raw", bits, "AES-GCM", false, ["decrypt"]);
+  if (await coz(k, bilgi.kontrol) !== "tamam") throw 0;
+  depo.yaz("anahtar", [...bits].map(x => x.toString(16).padStart(2, "0")).join(""));
+}
+
+function okuyucuAc(id) {
+  const v = veri.find(x => x.id === id);
+  if (!v) return;
+  dinlemeyiDurdur();
+  acikYazi = v; acikMetin = null; metinDili = "tr";
+  okunanYap(id);
+  $("#okKaydetBtn").setAttribute("aria-pressed", kayitli.has(id));
+  $("#dilBtn").hidden = true; $("#dilBtn").textContent = "EN";
+  makaleCiz();
+  $("#okuyucu").scrollTop = 0;
+  $("#okuyucu").classList.add("acik"); document.body.classList.add("kilitli");
+  if (v.tam) metniYukle();
+}
+function okuyucuKapat() {
+  dinlemeyiDurdur();
+  $("#okuyucu").classList.remove("acik"); document.body.classList.remove("kilitli");
+  acikYazi = null; ciz();
+}
+function makaleCiz() {
+  const v = acikYazi, renk = DERGI[v.kaynak] || "#555";
+  let govde;
+  if (acikMetin) {
+    govde = `<div class="metin">${acikMetin[metinDili].map(p => `<p>${esc(p)}</p>`).join("")}</div>`;
+  } else if (v.tam && !depo.al("anahtar", null)) {
+    govde = `<div class="parola"><b>Tam metni açmak için okuma parolası</b><p>Bu cihazda bir kez girmeniz yeterli.</p>
+      <form id="parolaForm"><input id="parolaKutu" type="password" autocomplete="current-password" placeholder="Parola"><button>Aç</button></form><div class="hata" id="parolaHata"></div></div>`;
+  } else if (v.tam) {
+    govde = `<div class="iskelet" style="height:220px"></div>`;
+  } else {
+    govde = `<div class="not">${esc(KISA[v.kaynak] || v.kaynak)} tam metne otomatik erişime izin vermiyor; burada Türkçe özeti okuyorsunuz. Tamamı için kaynağa gidebilirsiniz.</div>`;
+  }
+  $("#makale").innerHTML = `
+    <div class="kapakg"><img src="${esc(v.gorsel || v.kapak)}" alt="" onerror="this.onerror=null;this.src='${esc(v.kapak)}'"></div>
+    <div class="ust-bilgi"><i class="nokta" style="background:${renk}"></i><span style="color:${renk}">${esc(KISA[v.kaynak] || v.kaynak)}</span><span>·</span><span>${goreli(v.zaman)}</span>${v.tam ? `<span>·</span><span>${v.tam} dk okuma</span>` : ""}${ONEMLI(v) ? `<span>·</span><span style="color:var(--altin)">★ ${v.puan}/10</span>` : ""}</div>
+    <h1>${esc(metinDili === "en" ? v.orijinal : v.baslik)}</h1>
+    ${metinDili === "tr" ? `<p class="orjb">${esc(v.orijinal)}</p>` : ""}
+    ${(metinDili === "tr" ? v.ozet : v.aciklama) ? `<div class="ozetkutu">${esc(metinDili === "tr" ? v.ozet : v.aciklama)}</div>` : ""}
+    ${govde}
+    <a class="kaynakbtn" href="${esc(v.link)}" target="_blank" rel="noopener">Orijinal kaynağa git <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>`;
+  const f = $("#parolaForm");
+  if (f) f.onsubmit = async e => {
+    e.preventDefault();
+    $("#parolaHata").textContent = "Kontrol ediliyor…";
+    try { await parolaDene($("#parolaKutu").value.trim()); metniYukle(); }
+    catch { $("#parolaHata").textContent = "Parola yanlış."; }
+  };
+}
+async function metniYukle() {
+  const v = acikYazi, k = await anahtarAl();
+  if (!k) return makaleCiz();
+  makaleCiz();
+  try {
+    const s = await fetch(`data/metin/${v.id}.enc`, {cache: "force-cache"}).then(r => { if (!r.ok) throw 0; return r.text(); });
+    const m = JSON.parse(await coz(k, s.trim()));
+    if (acikYazi !== v) return;
+    acikMetin = m; $("#dilBtn").hidden = false;
+    makaleCiz();
+    const kn = konumlar[v.id];
+    if (kn) $("#okuyucu").scrollTop = kn;
+  } catch {
+    if (acikYazi !== v) return;
+    acikMetin = null; v.tam = 0; makaleCiz();
+  }
+}
+
+// sesli dinleme (Türkçe, cihaz sesi)
+let dinliyor = false;
+function dinlemeyiDurdur() { dinliyor = false; speechSynthesis.cancel(); $("#dinleBtn").setAttribute("aria-pressed", false); }
+$("#dinleBtn").onclick = () => {
+  if (dinliyor) return dinlemeyiDurdur();
+  const v = acikYazi; if (!v) return;
+  const dil = metinDili === "en" ? "en-US" : "tr-TR";
+  const parcalar = [metinDili === "en" ? v.orijinal : v.baslik, ...(acikMetin ? acikMetin[metinDili] : [metinDili === "en" ? v.aciklama : v.ozet])].filter(Boolean);
+  const ses = speechSynthesis.getVoices().find(x => x.lang.replace("_", "-").startsWith(dil.slice(0, 2)));
+  speechSynthesis.cancel(); dinliyor = true; $("#dinleBtn").setAttribute("aria-pressed", true);
+  parcalar.forEach((t, i) => {
+    const u = new SpeechSynthesisUtterance(t); u.lang = dil; if (ses) u.voice = ses; u.rate = 1;
+    if (i === parcalar.length - 1) u.onend = dinlemeyiDurdur;
+    speechSynthesis.speak(u);
+  });
+};
+$("#dilBtn").onclick = () => { metinDili = metinDili === "tr" ? "en" : "tr"; $("#dilBtn").textContent = metinDili === "tr" ? "EN" : "TR"; dinlemeyiDurdur(); makaleCiz(); };
+$("#okKaydetBtn").onclick = () => {
+  const id = acikYazi.id; kayitli.has(id) ? kayitli.delete(id) : kayitli.add(id);
+  depo.yaz("kayitli", [...kayitli]); $("#okKaydetBtn").setAttribute("aria-pressed", kayitli.has(id));
+};
+$("#kapatBtn").onclick = () => history.length > 1 && location.hash.startsWith("#yazi=") && history.state?.ic ? history.back() : (history.replaceState(null, "", location.pathname), okuyucuKapat());
+$("#okuyucu").addEventListener("scroll", () => {
+  const o = $("#okuyucu"), oran = o.scrollTop / Math.max(1, o.scrollHeight - o.clientHeight);
+  $("#ilerleme").style.width = (oran * 100) + "%";
+  if (acikYazi && acikMetin) { konumlar[acikYazi.id] = o.scrollTop; clearTimeout(o._t); o._t = setTimeout(() => depo.yaz("konum", konumlar), 400); }
+}, {passive: true});
+function hashIsle() {
+  const m = location.hash.match(/^#yazi=([\w]+)/);
+  if (m) { if (!acikYazi || acikYazi.id !== m[1]) okuyucuAc(m[1]); }
+  else if (acikYazi) okuyucuKapat();
+}
+addEventListener("hashchange", hashIsle);
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[data-ac]");
+  if (!a) return;
+  e.preventDefault();
+  history.pushState({ic: true}, "", a.getAttribute("href")); hashIsle();
+}, true);
+addEventListener("popstate", hashIsle);
+addEventListener("keydown", e => { if (e.key === "Escape" && acikYazi) $("#kapatBtn").click(); });
 $("#tarih").textContent = new Date().toLocaleDateString("tr-TR", {day: "numeric", month: "long", weekday: "long"});
 yukle();
 </script>
