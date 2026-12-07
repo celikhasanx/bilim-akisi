@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+<channel>
+  <title>Bilim. Sabah Bülteni</title>
+  <link>https://celikhasanx.github.io/bilim-akisi/</link>
+  <language>tr</language>
+  <description>Nature, Science, Cell, PNAS, The Lancet ve Scientific American'dan her sabah 5 haber, Türkçe.</description>
+  <itunes:image href="https://celikhasanx.github.io/bilim-akisi/ikon-512.png"/>
+  <itunes:category text="Science"/>
+  <itunes:explicit>false</itunes:explicit>
+  <item>
+    <title>Sabah bülteni · 7.12.2026</title>
+    <description>Çok yönlü antikor, iki tür yılan zehir toksinini etkisiz hale getirir · Kanser aşıları: herkes için erişimi nasıl sağlamak · Nadir görülen bir kaçak pulsar, ana sisteminden hızla uzaklaşıyor · On değerlikli Grup B streptokok biyosentetik konjugat aşısı, bilinen tüm serotiplere karşı işlevsel bağışıklık sağlar · Süper El Niño zirveye ulaşıyor — 2027 için yapılan tahminler endişe verici</description>
+    <enclosure url="https://celikhasanx.github.io/bilim-akisi/data/bulten/2026-12-07.m4a" length="1775736" type="audio/x-m4a"/>
+    <guid isPermaLink="false">bilim-bulten-2026-12-07</guid>
+    <pubDate>Mon, 07 Dec 2026 14:07:41 +0000</pubDate>
+    <itunes:duration>217</itunes:duration>
+    <link>https://celikhasanx.github.io/bilim-akisi/</link>
+  </item>
+</channel>
+</rss>
