@@ -206,6 +206,35 @@ button.terim.listede{background:color-mix(in srgb,var(--altin) 18%,transparent)}
 .ikonbtn{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--yuzey2)}
 .ikonbtn svg{width:19px;height:19px}
 .sozluk-ust{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+
+/* kanıt rozetleri */
+.kanitlar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.rz{display:inline-flex;align-items:center;gap:5px;font:600 12px/1 var(--sans);padding:6px 9px;border-radius:8px;background:var(--yuzey2);color:var(--soluk)}
+.rz svg{width:13px;height:13px}
+.rz.iyi{background:color-mix(in srgb,#2E7D4F 13%,transparent);color:#2E7D4F}
+.rz.dikkat{background:color-mix(in srgb,#C77700 15%,transparent);color:#A86200}
+@media (prefers-color-scheme:dark){.rz.iyi{color:#6FD09A}.rz.dikkat{color:#F2B35B}}
+.kanitnot{font-size:13.5px;line-height:1.45;color:var(--soluk);margin:-6px 0 18px}
+.uyari{color:#A86200;font-weight:700}
+@media (prefers-color-scheme:dark){.uyari{color:#F2B35B}}
+/* seviye */
+.seviye{display:inline-flex;background:var(--yuzey2);border-radius:11px;padding:3px;margin:0 0 14px}
+.seviye button{padding:7px 14px;border-radius:8px;font:600 13.5px/1 var(--sans);color:var(--soluk)}
+.seviye button[aria-pressed=true]{background:var(--yuzey);color:var(--metin);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.kutular{display:grid;gap:10px;margin:0 0 26px}
+.bilgikutu{background:var(--yuzey);border-radius:12px;padding:13px 15px;box-shadow:var(--golge)}
+.bilgikutu b{display:block;font:700 12px/1 var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--vurgu);margin-bottom:6px}
+.bilgikutu p{margin:0;font:400 16px/1.5 var(--serif)}
+/* bülten */
+.bulten{display:flex;align-items:center;gap:14px;background:var(--metin);color:var(--bg);border-radius:var(--r);padding:14px 16px;margin:0 0 18px}
+.bulten .oynat{width:46px;height:46px;border-radius:50%;background:var(--bg);color:var(--metin);display:grid;place-items:center;flex:none}
+.bulten .oynat svg{width:20px;height:20px}
+.bulten .bi{flex:1;min-width:0}
+.bulten .bt1{font:700 16px/1.2 var(--serif)}
+.bulten .bt2{font:500 12.5px/1.3 var(--sans);opacity:.7;margin-top:3px}
+.bulten .cubuk{height:3px;border-radius:2px;background:color-mix(in srgb,var(--bg) 25%,transparent);margin-top:9px;overflow:hidden}
+.bulten .cubuk i{display:block;height:100%;width:0;background:var(--bg)}
+.bulten .abone{font:600 11.5px/1 var(--sans);opacity:.75;padding:6px 0 0;display:block;text-decoration:underline;text-underline-offset:2px}
 </style>
 </head>
 <body>
@@ -254,7 +283,7 @@ const depo = {
   al(k, v) { try { return JSON.parse(localStorage.getItem(k)) ?? v } catch { return v } },
   yaz(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} }
 };
-let veri = [];
+let veri = [], bultenler = [];
 let durum = {sekme: depo.al("sekme2", "bugun"), konu: null, dergi: null, ara: ""};
 if (!SEKME_AD[durum.sekme]) durum.sekme = "bugun";
 let kayitli = new Set(depo.al("kayitli", []));
@@ -262,6 +291,7 @@ let okunan = new Set(depo.al("okunan", []));
 let terimListe = new Set(depo.al("terimListe", []));
 let ogrenilen = new Set(depo.al("ogrenilen", []));
 let sozlukFiltre = "tumu";
+let seviye = depo.al("seviye", "normal");
 const kaydirma = {};
 
 const $ = s => document.querySelector(s);
@@ -299,10 +329,85 @@ function grupla(liste) {
 let grupHaritasi = new Map();
 function grupBul(id) { return grupHaritasi.get(id); }
 
+// ---------- kanıt rozeti ----------
+const SVG_K = {
+  insan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="7" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>',
+  hayvan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="7" r="2.5"/><path d="M5 15c0-3.5 3-6 7-6s7 2.5 7 6-3 5-7 5-7-1.5-7-5z"/></svg>',
+  hucre: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>',
+  model: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M9 20h6"/></svg>',
+  gozlem: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  belge: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>',
+  onay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>',
+  dikkat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.01"/></svg>'
+};
+const buyukHarf = s => s ? s.charAt(0).toLocaleUpperCase("tr") + s.slice(1) : s;
+function kanitRozetleri(k) {
+  if (!k || !k.tur) return [];
+  const r = [];
+  const tur = {human: ["insan", "İnsan çalışması"], animal: ["hayvan", k.canli ? `Hayvan çalışması · ${k.canli}` : "Hayvan çalışması"],
+    cells: ["hucre", "Laboratuvar · hücre"], computer: ["model", "Model / hesaplama"], observation: ["gozlem", "Gözlem"],
+    review: ["belge", "Derleme"], opinion: ["belge", "Yorum / analiz"]}[k.tur];
+  if (tur) r.push(["", SVG_K[tur[0]], tur[1]]);
+  if (k.n) r.push(["", "", `${Number(k.n).toLocaleString("tr-TR")} ${k.tur === "animal" ? "hayvan" : "kişi"}`]);
+  if (k.durum === "peer-reviewed") r.push(["iyi", SVG_K.onay, "Hakemli"]);
+  if (k.durum === "preprint") r.push(["dikkat", SVG_K.dikkat, "Ön baskı · hakemsiz"]);
+  if (k.durum === "unverified") r.push(["dikkat", SVG_K.dikkat, "Henüz doğrulanmadı"]);
+  return r;
+}
+function kanitNotu(k) {
+  if (!k) return "";
+  if (k.durum === "preprint") return "Bu sonuçlar henüz bağımsız hakemlerce incelenmedi; yayımlanana kadar değişebilir.";
+  if (k.durum === "unverified") return "Sonuçlar henüz başka bilim insanlarınca doğrulanmadı.";
+  if (k.tur === "animal") return `Çalışma hayvanlar${k.canli ? " (" + k.canli + ")" : ""} üzerinde yapıldı; insanlarda aynı sonuç alınacağı kesin değil.`;
+  if (k.tur === "cells") return "Laboratuvarda hücreler üzerinde yapıldı; canlı vücutta sonuç farklı olabilir.";
+  return "";
+}
+function satirUyarisi(v) {
+  const k = v.kanit || {};
+  if (k.durum === "preprint") return "Ön baskı";
+  if (k.durum === "unverified") return "Doğrulanmadı";
+  if (k.tur === "animal") return "Hayvan çalışması";
+  return "";
+}
+
+// ---------- sesli bülten ----------
+const ses = new Audio(); ses.preload = "none";
+let bultenAcik = null;
+function sureYaz(sn) { sn = Math.round(sn || 0); return `${Math.floor(sn / 60)}:${String(sn % 60).padStart(2, "0")}`; }
+const SVG_OYNAT = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>';
+const SVG_DURAKLAT = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>';
+function bultenHtml() {
+  const b = bultenler[0];
+  if (!b) return "";
+  const bugun = b.tarih === new Date().toLocaleDateString("sv");
+  return `<section class="bulten" id="bulten">
+    <button class="oynat" data-bulten aria-label="Bülteni oynat">${!ses.paused && bultenAcik === b.dosya ? SVG_DURAKLAT : SVG_OYNAT}</button>
+    <div class="bi"><div class="bt1">${bugun ? "Sabah bülteni" : "Son bülten · " + new Date(b.tarih).toLocaleDateString("tr-TR", {day: "numeric", month: "long"})}</div>
+      <div class="bt2" id="bultenSure">${Math.max(1, Math.round(b.sure / 60))} dk · ${b.maddeler.length} haber · Türkçe sesli</div>
+      <div class="cubuk"><i id="bultenCubuk"></i></div>
+      <a class="abone" href="podcast.xml" data-abone>Podcast olarak abone ol</a></div>
+  </section>`;
+}
+function bultenOynat() {
+  const b = bultenler[0]; if (!b) return;
+  if (bultenAcik !== b.dosya) { ses.src = b.dosya; bultenAcik = b.dosya; }
+  if (ses.paused) {
+    speechSynthesis.cancel();
+    ses.play();
+    if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({title: b.baslik, artist: "Bilim.", artwork: [{src: "ikon-512.png", sizes: "512x512", type: "image/png"}]});
+  } else ses.pause();
+}
+function bultenGuncelle() {
+  const btn = document.querySelector("[data-bulten]"); if (btn) btn.innerHTML = ses.paused ? SVG_OYNAT : SVG_DURAKLAT;
+  const c = $("#bultenCubuk"); if (c && ses.duration) c.style.width = (ses.currentTime / ses.duration * 100) + "%";
+  const t = $("#bultenSure"); if (t && ses.duration && !ses.paused) t.textContent = `${sureYaz(ses.currentTime)} / ${sureYaz(ses.duration)}`;
+}
+["play", "pause", "timeupdate", "ended"].forEach(o => ses.addEventListener(o, bultenGuncelle));
+
 // ---------- parçalar ----------
 function metaHtml(v, ekstra = "") {
   const renk = DERGI[v.kaynak] || "#555";
-  return `<div class="meta"><span class="dg" style="color:${renk}">${esc(dergiAd(v.kaynak))}</span><span>·</span><span>${goreli(v.zaman)}</span>${v.tam ? `<span>·</span><span>${v.tam} dk</span>` : ""}${ONEMLI(v) ? `<span>·</span><span class="one">Öne çıkan</span>` : ""}${ekstra}</div>`;
+  return `<div class="meta"><span class="dg" style="color:${renk}">${esc(dergiAd(v.kaynak))}</span><span>·</span><span>${goreli(v.zaman)}</span>${v.tam ? `<span>·</span><span>${v.tam} dk</span>` : ""}${ONEMLI(v) ? `<span>·</span><span class="one">Öne çıkan</span>` : ""}${satirUyarisi(v) ? `<span>·</span><span class="uyari">${esc(satirUyarisi(v))}</span>` : ""}${ekstra}</div>`;
 }
 function kaynaklarHtml(g) {
   if (!g || !g.diger.length) return "";
@@ -349,6 +454,7 @@ function bugunCiz() {
   return `
     <div class="tarihust">${tarih}</div>
     <h1 class="buyuk">Bugün</h1>
+    ${bultenHtml()}
     <section class="brief"><div class="bb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3 dakikada bugün</div>
       ${brief.map((g, i) => `<a href="#yazi=${g.v.id}" data-ac class="${okunan.has(g.v.id) ? "okundu" : ""}"><span class="no">${i + 1}</span><span><span class="bt">${esc(g.v.baslik)}</span><span class="bk">${esc(dergiAd(g.v.kaynak))}${g.diger.length ? ` +${g.diger.length}` : ""} · ${esc(KONU[g.v.konu] || "")}</span></span></a>`).join("")}
     </section>
@@ -417,7 +523,9 @@ function sekmeyeGec(s) {
 
 async function yukle() {
   try {
-    veri = await fetch("data/yazilar.json?t=" + Date.now(), {cache: "no-store"}).then(r => r.ok ? r.json() : []);
+    [veri, bultenler] = await Promise.all([
+      fetch("data/yazilar.json?t=" + Date.now(), {cache: "no-store"}).then(r => r.ok ? r.json() : []),
+      fetch("data/bulten.json?t=" + Date.now(), {cache: "no-store"}).then(r => r.ok ? r.json() : []).catch(() => [])]);
   } catch {
     $("#icerik").innerHTML = `<div class="bos"><b>Bağlantı kurulamadı</b>İnternet bağlantını kontrol edip tekrar dene.</div>`;
     return;
@@ -432,6 +540,16 @@ document.addEventListener("click", e => {
   const g = e.target.closest("[data-sekmeye]"); if (g) { sekmeyeGec(g.dataset.sekmeye); scrollTo(0, 0); return; }
   const k = e.target.closest("[data-konuya]"); if (k) { durum.konu = k.dataset.konuya; sekmeyeGec("kesfet"); scrollTo(0, 0); return; }
   const c = e.target.closest("[data-konu]"); if (c) { durum.konu = c.dataset.konu || null; ciz(); return; }
+  if (e.target.closest("[data-bulten]")) return bultenOynat();
+  const ab = e.target.closest("[data-abone]");
+  if (ab) {
+    e.preventDefault();
+    const url = new URL("podcast.xml", location.href).href;
+    navigator.clipboard?.writeText(url).then(() => { ab.textContent = "Bağlantı kopyalandı · Podcasts › Kitaplık › ••• › URL ile takip et"; },
+      () => { ab.textContent = url; });
+    return;
+  }
+  const sv = e.target.closest("[data-seviye]"); if (sv) { seviye = sv.dataset.seviye; depo.yaz("seviye", seviye); return makaleCiz(); }
 });
 addEventListener("scroll", () => $("#ustbar").classList.toggle("gorunur", scrollY > 70), {passive: true});
 document.addEventListener("visibilitychange", () => { if (!document.hidden) yukle(); });
@@ -496,7 +614,19 @@ function makaleCiz() {
     <div class="ust-bilgi"><i class="nokta" style="background:${renk}"></i><span style="color:${renk}">${esc(KISA[v.kaynak] || v.kaynak)}</span><span>·</span><span>${goreli(v.zaman)}</span>${v.tam ? `<span>·</span><span>${v.tam} dk okuma</span>` : ""}${KONU[v.konu] ? `<span>·</span><span>${esc(KONU[v.konu])}</span>` : ""}</div>
     <h1>${esc(metinDili === "en" ? v.orijinal : v.baslik)}</h1>
     ${metinDili === "tr" ? `<p class="orjb">${esc(v.orijinal)}</p>` : ""}
-    ${(metinDili === "tr" ? v.ozet : v.aciklama) ? `<div class="ozetkutu">${vurgula(metinDili === "tr" ? v.ozet : v.aciklama, v)}</div>` : ""}
+    ${kanitRozetleri(v.kanit).length ? `<div class="kanitlar">${kanitRozetleri(v.kanit).map(([c, i, t]) => `<span class="rz ${c}">${i}${esc(t)}</span>`).join("")}</div>` : ""}
+    ${kanitNotu(v.kanit) ? `<div class="kanitnot">${esc(kanitNotu(v.kanit))}</div>` : ""}
+    ${(() => {
+      const a = v.anlatim || {};
+      if (metinDili === "en") return v.aciklama ? `<div class="ozetkutu">${vurgula(v.aciklama, v)}</div>` : "";
+      const seviyeli = a.basit || a.uzman;
+      const sv = seviyeli ? seviye : "normal";
+      const metin = sv === "basit" ? a.basit || v.ozet : sv === "uzman" ? a.uzman || v.ozet : v.ozet;
+      return (seviyeli ? `<div class="seviye" role="group" aria-label="Anlatım seviyesi">${[["basit", "Basit"], ["normal", "Normal"], ["uzman", "Uzman"]].map(([k, ad]) =>
+          `<button data-seviye="${k}" aria-pressed="${sv === k}">${ad}</button>`).join("")}</div>` : "")
+        + (metin ? `<div class="ozetkutu">${vurgula(metin, v)}</div>` : "")
+        + ((a.neden || a.sonra) ? `<div class="kutular">${a.neden ? `<div class="bilgikutu"><b>Neden önemli?</b><p>${esc(a.neden)}</p></div>` : ""}${a.sonra ? `<div class="bilgikutu"><b>Sırada ne var?</b><p>${esc(a.sonra)}</p></div>` : ""}</div>` : "");
+    })()}
     ${govde}
     ${(v.terimler || []).length ? `<section class="terimler-bolum"><h3>Bu yazıdaki terimler</h3>${v.terimler.map((t, i) => terimSatir(t, v, i, false)).join("")}</section>` : ""}
     ${(() => { const g = grupBul(v.id); const d = g ? [g.v, ...g.diger].filter(w => w.id !== v.id) : [];
@@ -537,7 +667,7 @@ $("#dinleBtn").onclick = () => {
   const dil = metinDili === "en" ? "en-US" : "tr-TR";
   const parcalar = [metinDili === "en" ? v.orijinal : v.baslik, ...(acikMetin ? acikMetin[metinDili] : [metinDili === "en" ? v.aciklama : v.ozet])].filter(Boolean);
   const ses = speechSynthesis.getVoices().find(x => x.lang.replace("_", "-").startsWith(dil.slice(0, 2)));
-  speechSynthesis.cancel(); dinliyor = true; $("#dinleBtn").setAttribute("aria-pressed", true);
+  ses.pause(); speechSynthesis.cancel(); dinliyor = true; $("#dinleBtn").setAttribute("aria-pressed", true);
   parcalar.forEach((t, i) => {
     const u = new SpeechSynthesisUtterance(t); u.lang = dil; if (ses) u.voice = ses; u.rate = 1;
     if (i === parcalar.length - 1) u.onend = dinlemeyiDurdur;
@@ -556,6 +686,7 @@ $("#okuyucu").addEventListener("scroll", () => {
   if (acikYazi && acikMetin) { konumlar[acikYazi.id] = o.scrollTop; clearTimeout(o._t); o._t = setTimeout(() => depo.yaz("konum", konumlar), 400); }
 }, {passive: true});
 function hashIsle() {
+  if (location.hash === "#bulten") { history.replaceState(null, "", location.pathname); if (durum.sekme !== "bugun") sekmeyeGec("bugun"); setTimeout(() => $("#bulten")?.scrollIntoView({behavior: "smooth", block: "center"}), 50); return; }
   const m = location.hash.match(/^#yazi=([\w]+)/);
   if (m) { if (!acikYazi || acikYazi.id !== m[1]) okuyucuAc(m[1]); }
   else if (acikYazi) okuyucuKapat();
